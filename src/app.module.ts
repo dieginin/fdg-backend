@@ -1,6 +1,7 @@
 import { ConfigModule } from '@nestjs/config';
 import { Module } from '@nestjs/common';
 import { PlayersModule } from './players/players.module.js';
+import { RoundsModule } from './rounds/rounds.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
 @Module({
@@ -19,6 +20,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       migrations: ['dist/migrations/*.js'],
     }),
     PlayersModule,
+    RoundsModule,
   ],
 })
 export class AppModule {}

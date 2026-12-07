@@ -1,4 +1,12 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  type Relation,
+} from 'typeorm';
+
+import { PlayerRound } from '../../rounds/entities/playerRound.entity.js';
 
 @Entity('players')
 export class Player {
@@ -10,4 +18,7 @@ export class Player {
 
   @Column('bool', { default: true })
   isActive: boolean;
+
+  @OneToMany(() => PlayerRound, (pr) => pr.player)
+  rounds: Relation<PlayerRound[]>;
 }
