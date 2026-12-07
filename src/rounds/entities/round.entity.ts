@@ -27,5 +27,5 @@ export class Round {
     eager: true,
     cascade: true,
   })
-  players: PlayerRound[];
+  players: Relation<PlayerRound[]>;
 }
