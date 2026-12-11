@@ -1,0 +1,46 @@
+services:
+  db:
+    container_name: fdg-database
+    image: postgres:19.0-alpine3.24
+    restart: always
+
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: ${DB_USERNAME}
+
+    healthcheck:
+      interval: 10s
+      retries: 5
+      start_period: 10s
+      test: ['CMD-SHELL', 'pg_isready -U ${DB_USERNAME} -d ${DB_NAME}']
+      timeout: 5s
+
+    volumes:
+      - database:/var/lib/postgresql
+
+    ports:
+      - ${DB_PORT}:${DB_PORT}
+
+  backend:
+    container_name: fdg-backend
+    build: .
+    restart: always
+
+    environment:
+      DB_HOST: db
+      DB_PORT: ${DB_PORT}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      NODE_ENV: production
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    ports:
+      - ${PORT}:${PORT}
+
+volumes:
+  database:
