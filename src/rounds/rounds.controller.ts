@@ -41,6 +41,11 @@ export class RoundsController {
     return this.roundsService.update(round, updateRoundDto);
   }
 
+  @Patch(':id')
+  finish(@Param('id', RoundByIdPipe) round: Round) {
+    return this.roundsService.finish(round);
+  }
+
   @Patch(':id/scores')
   setScores(
     @Param('id', RoundByIdPipe) round: Round,

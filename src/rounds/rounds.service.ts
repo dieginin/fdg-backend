@@ -99,6 +99,12 @@ export class RoundsService {
     });
   }
 
+  async finish(round: Round) {
+    const updatedRoundData = { ...round, finishedDate: Date.now() };
+    const updatedRound = this.roundRepository.preload(updatedRoundData);
+    return updatedRound;
+  }
+
   async setScores(round: Round, setScoresDto: SetScoresDto) {
     return await this.roundRepository.manager.transaction(async (manager) => {
       const { playerScores } = setScoresDto;

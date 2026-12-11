@@ -17,6 +17,9 @@ export class Round {
   @Column('timestamp')
   date: Date;
 
+  @Column('timestamp', { nullable: true })
+  finishedDate?: Date;
+
   @Column('text')
   roundName: string;
 
