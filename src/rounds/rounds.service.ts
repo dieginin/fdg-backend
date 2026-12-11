@@ -54,7 +54,7 @@ export class RoundsService {
       );
       await manager.save(PlayerRound, playerRounds);
 
-      return savedRound;
+      return manager.findOneBy(Round, { id: savedRound.id });
     });
   }
 
