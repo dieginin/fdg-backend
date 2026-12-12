@@ -107,7 +107,7 @@ export class RoundsService {
     if (!updatedRound)
       throw new NotFoundException(`Not round found with ID ${round.id}`);
 
-    return this.roundRepository.save(updatedRound);
+    return await this.roundRepository.save(updatedRound);
   }
 
   async setScores(round: Round, setScoresDto: SetScoresDto) {
