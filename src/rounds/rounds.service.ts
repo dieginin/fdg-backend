@@ -103,8 +103,11 @@ export class RoundsService {
     if (round.finishedDate) return round;
 
     const updatedRoundData = { ...round, finishedDate: new Date() };
-    const updatedRound = this.roundRepository.preload(updatedRoundData);
-    return updatedRound;
+    const updatedRound = await this.roundRepository.preload(updatedRoundData);
+    if (!updatedRound)
+      throw new NotFoundException(`Not round found with ID ${round.id}`);
+
+    return this.roundRepository.save(updatedRound);
   }
 
   async setScores(round: Round, setScoresDto: SetScoresDto) {
