@@ -41,7 +41,7 @@ export class RoundsController {
     return this.roundsService.update(round, updateRoundDto);
   }
 
-  @Patch(':id')
+  @Patch(':id/finish')
   finish(@Param('id', RoundByIdPipe) round: Round) {
     return this.roundsService.finish(round);
   }
