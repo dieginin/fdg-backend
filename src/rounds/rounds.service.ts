@@ -100,7 +100,9 @@ export class RoundsService {
   }
 
   async finish(round: Round) {
-    const updatedRoundData = { ...round, finishedDate: Date.now() };
+    if (round.finishedDate) return round;
+
+    const updatedRoundData = { ...round, finishedDate: new Date() };
     const updatedRound = this.roundRepository.preload(updatedRoundData);
     return updatedRound;
   }
